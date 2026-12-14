@@ -47,7 +47,5 @@ write(list)
 def read(dati):
     with open("dati.csv", "r", encoding="utf-8", newline="") as f:
         lasitajs = csv.DictReader(f)
-        for sort in lasitajs:
-            vertejums = int(sort["vērtējums(1-100)"])
 
 read(list)
