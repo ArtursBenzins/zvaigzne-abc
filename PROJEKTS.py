@@ -91,3 +91,20 @@ def read(dati):
         lasitajs = csv.DictReader(f)
 
 read(list)
+
+print("Žanri: Shooter, RPG, JRPG, Automation, Fighting, Roguelike, Stealth, Souls-Like, Tower Defense, Horror, Novel, Simulator, Bullet Hell, Metroidvania, MOBA, Action, Strategy, Racing, Puzzle, Sandbox, Coop, Fantasy, Slasher")
+genre_ievad = str(input("Ievadiet žanru: "))
+
+with open("dati.csv", "r", encoding="utf-8", newline="") as f:
+    x = csv.DictReader(f)
+    for sort in x:
+        if genre_ievad == sort["žanrs"]:
+            print(f"Spēle: {sort["nosaukums"]}, Žanrs: {sort["žanrs"]} | Vērtējums: {sort["vērtējums(1-100)"]}, Status: {sort["statuss"]}")
+
+print("Spēles statusi: Released, Gets updated, Unreleased")
+status_ievad = str(input("Ievadiet spēles statusu: "))
+with open("dati.csv", "r", encoding="utf-8", newline="") as f:
+    y = csv.DictReader(f)
+    for sort2 in y:
+        if status_ievad == sort2["statuss"]:
+            print(f"Spēle: {sort2["nosaukums"]}, Žanrs: {sort2["žanrs"]} | Vērtējums: {sort2["vērtējums(1-100)"]}, Status: {sort2["statuss"]}")
